@@ -1,0 +1,32 @@
+PROJECT 006 — ACTUAL INSTALLED CLI / SYNTHETIC CREDENTIALS ONLY
+Hidden inputs are never echoed or included in this transcript.
+
+$ vault --file <synthetic.vault> init
+Master passphrase:
+Confirm master passphrase:
+Initialized encrypted vault.
+$ vault --file <synthetic.vault> add example-account --username demo-user
+Master passphrase:
+Entry password:
+Added entry.
+$ vault --file <synthetic.vault> list
+Master passphrase:
+Entries: 1
+example-account
+$ vault --file <synthetic.vault> show example-account
+Master passphrase:
+Label: example-account
+Username: demo-user
+Password: [hidden; use --reveal]
+$ vault --file <synthetic.vault> edit example-account --username updated-user --keep-password
+Master passphrase:
+Updated entry.
+$ vault --file <synthetic.vault> delete example-account --yes
+Master passphrase:
+Deleted entry.
+$ vault --file <synthetic.vault> list
+Master passphrase:
+Entries: 0
+$ python -m password_vault --version
+vault 1.0.0
+Verified: hidden TTY input, encrypted CRUD, module entry point; no plaintext secrets persisted or displayed.
